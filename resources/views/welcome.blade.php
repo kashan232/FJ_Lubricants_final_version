@@ -1,129 +1,164 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Welcome - FJL Lubricants Software</title>
-    <!-- Google Fonts (Poppins for modern design) -->
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
-    <!-- Bootstrap 4 CSS -->
-    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
-    <!-- Custom Styles -->
+    <title>FJ Lubricants — Distribution &amp; Inventory Portal</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <style>
-        /* Background Image and Overlay */
-        .welcome-page {
-            position: relative;
-            background: url('background.jpg');
-            /* Replace with your image path */
-            background-size: cover;
-            background-position: center;
-            height: 100vh;
-            /* Full height */
-            color: white;
-            font-family: 'Poppins', sans-serif;
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 60%, #0f2922 100%);
+            color: #f8fafc;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
         }
-
-        .welcome-overlay {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.6);
-            /* Darker overlay */
+        .fj-nav {
+            padding: 18px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
         }
-
-        .welcome-content {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            text-align: center;
-            padding: 20px;
+        .fj-brand {
+            font-size: 22px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            color: #fff;
+            text-decoration: none;
         }
-
-        .welcome-content h1 {
-            font-size: 4rem;
-            /* Large font size for welcome text */
-            font-weight: 600;
-            letter-spacing: 2px;
-            margin-bottom: 20px;
+        .fj-brand span { color: #10b981; }
+        .fj-hero {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            padding: 60px 0;
         }
-
-        .welcome-content p {
-            font-size: 1.4rem;
-            margin-bottom: 30px;
-            font-weight: 400;
-            opacity: 0.8;
-        }
-
-        .welcome-buttons .btn {
-            font-size: 1.2rem;
-            padding: 14px 25px;
-            margin: 10px;
-            text-transform: uppercase;
-            font-weight: 600;
+        .fj-badge {
+            display: inline-block;
+            background: rgba(16, 185, 129, 0.15);
+            color: #34d399;
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            padding: 6px 14px;
             border-radius: 50px;
-            /* Rounded buttons */
-            transition: all 0.3s ease;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 18px;
         }
-
-        .btn-login {
-            background-color: #0089fd;
-            /* Purple */
-            color: white;
+        .fj-title {
+            font-size: clamp(2rem, 4vw, 3.2rem);
+            font-weight: 800;
+            line-height: 1.15;
+            margin-bottom: 18px;
         }
-
-        .btn-dashboard {
-            background-color: #0089fd;
-            /* Pink */
-            color: white;
-        }
-
-        .btn:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
-        }
-
-        /* Logo style */
-        .logo {
-            width: 200px;
+        .fj-subtitle {
+            color: #94a3b8;
+            font-size: 17px;
+            max-width: 560px;
             margin-bottom: 30px;
+        }
+        .fj-btn-primary {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            border: none;
+            color: #fff;
+            padding: 12px 28px;
+            border-radius: 10px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .fj-btn-primary:hover {
+            color: #fff;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 24px rgba(16, 185, 129, 0.3);
+        }
+        .fj-feature-card {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 14px;
+            padding: 24px;
+            height: 100%;
+            transition: border-color 0.2s, transform 0.2s;
+        }
+        .fj-feature-card:hover {
+            border-color: rgba(16, 185, 129, 0.45);
+            transform: translateY(-3px);
+        }
+        .fj-feature-card h5 { font-weight: 700; margin-bottom: 8px; color: #fff; }
+        .fj-feature-card p { color: #94a3b8; font-size: 14px; margin: 0; }
+        .fj-footer {
+            padding: 18px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            color: #64748b;
+            font-size: 13px;
+            text-align: center;
         }
     </style>
 </head>
-
 <body>
-
-    <!-- Welcome Page Section -->
-    <div class="welcome-page">
-        <!-- Overlay -->
-        <div class="welcome-overlay"></div>
-
-        <!-- Welcome Content -->
-        <div class="welcome-content">
-            <!-- Logo -->
-            <img src="welcome-logo.png" alt="Logo" class="logo">
-            <h1>Welcome to FJ Lubricant Soil Software</h1>
-            <!-- Buttons -->
-            <div class="welcome-buttons">
-                @if (Route::has('login'))
+    <nav class="fj-nav">
+        <div class="container d-flex justify-content-between align-items-center">
+            <a href="{{ url('/') }}" class="fj-brand">FJ <span>Lubricants</span></a>
+            <div>
                 @auth
-                <a href="{{ url('/home') }}" class="btn btn-dashboard">Dashboard</a>
+                    <a href="{{ route('home') }}" class="fj-btn-primary py-2 px-4">Dashboard</a>
                 @else
-                <a href="{{ route('login') }}" class="btn btn-login">Login</a>
+                    <a href="{{ route('login') }}" class="fj-btn-primary py-2 px-4">Sign In</a>
                 @endauth
-                @endif
-
             </div>
         </div>
-    </div>
+    </nav>
 
-    <!-- Bootstrap 4 JS -->
-    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.3/dist/umd/popper.min.js"></script>
-    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+    <section class="fj-hero">
+        <div class="container">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-6">
+                    <span class="fj-badge">Distribution &amp; Inventory Management</span>
+                    <h1 class="fj-title">Smart Control for Your Lubricants Business</h1>
+                    <p class="fj-subtitle">
+                        Manage local sales, distributor billing, customer &amp; vendor ledgers, recoveries, and real-time stock — all in one fast, unified portal.
+                    </p>
+                    @auth
+                        <a href="{{ route('home') }}" class="fj-btn-primary">Go to Dashboard &rarr;</a>
+                    @else
+                        <a href="{{ route('login') }}" class="fj-btn-primary">Sign In to Portal &rarr;</a>
+                    @endauth
+                </div>
+                <div class="col-lg-6">
+                    <div class="row g-3">
+                        <div class="col-sm-6">
+                            <div class="fj-feature-card">
+                                <h5>Sales &amp; Billing</h5>
+                                <p>Fast local &amp; distributor invoicing with scheme, discount, and return tracking.</p>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="fj-feature-card">
+                                <h5>Live Ledgers</h5>
+                                <p>Instant customer and vendor ledgers with opening, debit, credit, and closing balances.</p>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="fj-feature-card">
+                                <h5>Recoveries</h5>
+                                <p>Track salesman-wise daily recoveries, adjustments, and payment history.</p>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="fj-feature-card">
+                                <h5>Analytics</h5>
+                                <p>Monthly sales vs. purchase insights, top products, and top customers at a glance.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="fj-footer">
+        <div class="container">
+            &copy; {{ date('Y') }} FJ Lubricants. All rights reserved.
+        </div>
+    </footer>
 </body>
-
 </html>

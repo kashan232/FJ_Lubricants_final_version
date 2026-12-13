@@ -1,196 +1,128 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
-
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title> Login </title>
+    <title>Sign In — FJ Lubricants</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <style>
-        @import url('https://fonts.googleapis.com/css?family=Poppins:400,500,600,700&display=swap');
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Poppins', sans-serif;
-        }
-
         body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 60%, #0f2922 100%);
             min-height: 100vh;
             display: flex;
             align-items: center;
-            justify-content: start;
-            padding: 0 20px;
-            background: #ddd;
-            background: url('background.jpg');
-            background-repeat: no-repeat;
-            background-size: cover;
-            background-position: center;
+            justify-content: center;
+            padding: 20px;
         }
-
-        .wrapper {
-
-
-            position: relative;
-            max-width: 430px;
+        .login-card {
+            background: #ffffff;
+            border-radius: 16px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
             width: 100%;
-            background: #fff;
-            padding: 60px 34px;
-            border-radius: 6px;
-            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+            max-width: 420px;
+            padding: 36px 32px;
         }
-
-        .wrapper h2 {
-            position: relative;
-            font-size: 22px;
-            font-weight: 600;
-            color: #333;
-        }
-
-        .wrapper h2::before {
-            content: '';
-            position: absolute;
-            left: 0;
-            bottom: 0;
-            height: 3px;
-            width: 48px;
-            border-radius: 12px;
-            background: #0089fd;
-        }
-
-        .wrapper form {
-            margin-top: 30px;
-        }
-
-        .wrapper form .input-box {
-            height: 52px;
-            margin: 18px 0;
-        }
-
-        form .input-box select {
-            height: 100%;
-            width: 100%;
-            outline: none;
-            padding: 0 15px;
-            font-size: 17px;
-            font-weight: 400;
-            color: #333;
-            border: 1.5px solid #C7BEBE;
-            border-bottom-width: 2.5px;
-            border-radius: 6px;
-            transition: all 0.3s ease;
-            background: #fff;
-        }
-
-        form .input-box input {
-            height: 100%;
-            width: 100%;
-            outline: none;
-            padding: 0 15px;
-            font-size: 17px;
-            font-weight: 400;
-            color: #333;
-            border: 1.5px solid #C7BEBE;
-            border-bottom-width: 2.5px;
-            border-radius: 6px;
-            transition: all 0.3s ease;
-        }
-
-        .input-box input:focus,
-        .input-box input:valid {
-            border-color: #0089fd;
-        }
-
-        form .policy {
-            display: flex;
-            align-items: center;
-        }
-
-        form h3 {
-            color: #707070;
-            font-size: 14px;
-            font-weight: 500;
-            margin-left: 10px;
-        }
-
-        .input-box.button input {
-            color: #fff;
-            letter-spacing: 1px;
-            border: none;
-            background: #0089fd;
-            cursor: pointer;
-        }
-
-        .input-box.button input:hover {
-            background: #0089fd;
-        }
-
-        form .text h3 {
-            color: #333;
-            width: 100%;
+        .login-brand {
+            font-size: 24px;
+            font-weight: 800;
+            color: #0f172a;
             text-align: center;
+            margin-bottom: 4px;
         }
-
-        form .text h3 a {
-            color: #4070f4;
+        .login-brand span { color: #10b981; }
+        .login-subtitle {
+            text-align: center;
+            color: #64748b;
+            font-size: 14px;
+            margin-bottom: 28px;
+        }
+        .form-label {
+            font-weight: 600;
+            font-size: 13px;
+            color: #334155;
+        }
+        .form-control {
+            border-radius: 10px;
+            padding: 10px 14px;
+            border: 1px solid #cbd5e1;
+        }
+        .form-control:focus {
+            border-color: #10b981;
+            box-shadow: 0 0 0 0.2rem rgba(16, 185, 129, 0.2);
+        }
+        .btn-fj {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            border: none;
+            color: #fff;
+            font-weight: 600;
+            padding: 11px;
+            border-radius: 10px;
+            width: 100%;
+            transition: transform 0.15s, box-shadow 0.15s;
+        }
+        .btn-fj:hover {
+            color: #fff;
+            transform: translateY(-1px);
+            box-shadow: 0 8px 20px rgba(16, 185, 129, 0.3);
+        }
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 18px;
+            font-size: 13px;
+            color: #64748b;
             text-decoration: none;
         }
-
-        form .text h3 a:hover {
-            text-decoration: underline;
-        }
-
-        .alert {
-            position: relative;
-            padding: 0.75rem 1.25rem;
-            margin-bottom: 1rem;
-            border: 1px solid transparent;
-            border-radius: 0.25rem;
-        }
-
-        .alert-danger {
-            color: #721c24;
-            background-color: #f8d7da;
-            border-color: #f5c6cb;
-        }
+        .back-link:hover { color: #0f172a; }
     </style>
-    <div class="wrapper">
-        <div style="width:100%; text-align:center;">
-            <img src="logo.jpeg" alt="image" style="width: 250px;">
+</head>
+<body>
+    <div class="login-card">
+        <div class="login-brand">FJ <span>Lubricants</span></div>
+        <p class="login-subtitle">Sign in to your account to continue</p>
 
-        </div>
-        <!-- <h2>Admin Login</h2> -->
+        @if (session('status'))
+            <div class="alert alert-success py-2 small">{{ session('status') }}</div>
+        @endif
+
         <form method="POST" action="{{ route('login') }}">
             @csrf
-            @if ($errors->any())
-            <div class="alert alert-danger">
-                @foreach ($errors->all() as $error)
-                <p>{{ $error }}</p>
-                @endforeach
-            </div>
-            @endif
 
-            <div class="input-box">
-                <x-input-label for="email" />
-                <x-text-input id="email" class="block mt-1 w-full" type="email" name="email" :value="old('email')" placeholder="Email" required autofocus autocomplete="username" />
-            </div>
-            <div class="input-box">
-                <x-input-label for="password" />
-                <x-text-input id="password" class="block mt-1 w-full" type="password" name="password" placeholder="Password" required autocomplete="current-password" />
-            </div>
-            <div>
-                <a href="#" class="txt1">
-                    Forgot Password?
-                </a>
+            <div class="mb-3">
+                <label for="email" class="form-label">Email Address</label>
+                <input id="email" type="email" name="email" value="{{ old('email') }}"
+                    class="form-control @error('email') is-invalid @enderror"
+                    required autofocus autocomplete="username" placeholder="Enter your email">
+                @error('email')
+                    <div class="invalid-feedback">{{ $message }}</div>
+                @enderror
             </div>
 
-            <div class="input-box button">
-                <input type="Submit" value="Login">
+            <div class="mb-3">
+                <label for="password" class="form-label">Password</label>
+                <input id="password" type="password" name="password"
+                    class="form-control @error('password') is-invalid @enderror"
+                    required autocomplete="current-password" placeholder="Enter your password">
+                @error('password')
+                    <div class="invalid-feedback">{{ $message }}</div>
+                @enderror
             </div>
+
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" name="remember" id="remember_me">
+                    <label class="form-check-label small text-muted" for="remember_me">Remember me</label>
+                </div>
+                @if (Route::has('password.request'))
+                    <a href="{{ route('password.request') }}" class="small text-decoration-none text-success">Forgot password?</a>
+                @endif
+            </div>
+
+            <button type="submit" class="btn btn-fj">Sign In</button>
         </form>
-    </div>
-    <script src="https://code.jquery.com/jquery-3.7.0.js" integrity="sha256-JlqSTELeR4TLqP0OG9dxM7yDPqX1ox/HfgiSLBj8+kM="
-        crossorigin="anonymous"></script>
-    </body>
 
+        <a href="{{ url('/') }}" class="back-link">&larr; Back to Home</a>
+    </div>
+</body>
 </html>
