@@ -76,6 +76,39 @@ class HomeController extends Controller
                 ->limit(5)
                 ->get();
 
+            // Top 5 Selling Products (from local_sales JSON items)
+            $productCounts = [];
+            $salesItems = DB::table('local_sales')
+                ->select('item', 'carton_qty')
+                ->whereYear('Date', $year)
+                ->get();
+
+            foreach ($salesItems as $row) {
+                $items = json_decode($row->item, true);
+                $qtys = json_decode($row->carton_qty, true);
+                if (!is_array($items)) continue;
+                foreach ($items as $idx => $name) {
+                    $name = trim((string) $name);
+                    if ($name === '') continue;
+                    $qty = is_array($qtys) && isset($qtys[$idx]) ? (float) $qtys[$idx] : 1;
+                    $productCounts[$name] = ($productCounts[$name] ?? 0) + ($qty > 0 ? $qty : 1);
+                }
+            }
+            arsort($productCounts);
+            $topProducts = collect(array_slice($productCounts, 0, 5, true))
+                ->map(fn($qty, $name) => ['name' => $name, 'qty' => $qty])
+                ->values();
+
+            // Top 5 Customers by Sales
+            $topCustomers = DB::table('local_sales')
+                ->select('customer_shopname', DB::raw('COUNT(*) as invoices'), DB::raw('SUM(net_amount) as total_sales'))
+                ->whereYear('Date', $year)
+                ->whereNotNull('customer_shopname')
+                ->groupBy('customer_shopname')
+                ->orderByDesc('total_sales')
+                ->limit(5)
+                ->get();
+
             $availableYears = range((int) date('Y'), max(2023, (int) date('Y') - 4));
 
             return view('admin_panel.dashboard', compact(
@@ -93,7 +126,9 @@ class HomeController extends Controller
                 'monthlySales',
                 'monthlyPurchases',
                 'recentSales',
-                'recentRecoveries'
+                'recentRecoveries',
+                'topProducts',
+                'topCustomers'
             ));
         }
 
