@@ -677,9 +677,10 @@ class ReportController extends Controller
         // SALE RETURNS: select only columns that exist to avoid SQL errors
         $srSelect = ['invoice_number', 'created_at', 'total_return_amount'];
         $maybeCols = ['item_names', 'carton_qty', 'pcs_qty', 'rate'];
+        $existingCols = Schema::getColumnListing('sale_returns');
 
         foreach ($maybeCols as $col) {
-            if (Schema::hasColumn('sale_returns', $col)) {
+            if (in_array($col, $existingCols, true)) {
                 $srSelect[] = $col;
             }
         }
