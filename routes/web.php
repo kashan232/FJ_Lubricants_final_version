@@ -273,7 +273,7 @@ Route::post('/Distributor-payment/store', [PaymentController::class, 'storeDistr
 Route::get('/distributor/payment/receipt/{distributor_id}/{amount}', [PaymentController::class, 'showPaymentReceipt'])->name('Distributor.payment.receipt');
 
 Route::get('/', function () {
-    return view('welcome');
+    return auth()->check() ? redirect()->route('home') : redirect()->route('login');
 });
 
 // Route::get('/dashboard', function () {
