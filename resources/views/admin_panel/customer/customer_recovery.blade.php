@@ -49,7 +49,16 @@
                                         <td class="amount_paid">{{ number_format($recovery->amount_paid, 0) }}</td>
                                         <td class="remarks">{{ $recovery->remarks }}</td>
                                         <td>
-                                            <button type="button" class="btn btn-sm btn-primary text-white" data-bs-toggle="modal" data-bs-target="#editRecoveryModal{{ $recovery->id }}">
+                                            <button type="button"
+                                                class="btn btn-sm btn-primary text-white btn-edit-recovery"
+                                                data-bs-toggle="modal"
+                                                data-bs-target="#editRecoveryModal"
+                                                data-url="{{ route('customer_recovery.update', $recovery->id) }}"
+                                                data-customer-id="{{ $recovery->ledger->customer_id ?? '' }}"
+                                                data-salesman="{{ $recovery->salesman }}"
+                                                data-amount="{{ $recovery->amount_paid }}"
+                                                data-date="{{ $recovery->date }}"
+                                                data-remarks="{{ $recovery->remarks }}">
                                                 Edit
                                             </button>
                                         </td>
@@ -64,84 +73,96 @@
     </div>
 </div>
 
-{{-- Modals moved outside the table for better compatibility with DataTables pagination --}}
-@foreach($Recoveries as $recovery)
-    <div class="modal fade" id="editRecoveryModal{{ $recovery->id }}" tabindex="-1" aria-labelledby="editRecoveryModalLabel{{ $recovery->id }}" aria-hidden="true">
-        <div class="modal-dialog">
-            <div class="modal-content">
-                <form method="POST" action="{{ route('customer_recovery.update', $recovery->id) }}">
-                    @csrf
-                    @method('PUT')
-                    <div class="modal-header">
-                        <h5 class="modal-title" id="editRecoveryModalLabel{{ $recovery->id }}">Edit Customer Recovery</h5>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+{{-- Single shared Edit Modal for fast rendering --}}
+<div class="modal fade" id="editRecoveryModal" tabindex="-1" aria-labelledby="editRecoveryModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <form id="editRecoveryForm" method="POST" action="">
+                @csrf
+                @method('PUT')
+                <div class="modal-header">
+                    <h5 class="modal-title" id="editRecoveryModalLabel">Edit Customer Recovery</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label">Customer</label>
+                        <select name="customer_id" id="edit_customer_id" class="form-select" required>
+                            <option value="" disabled>Select Customer</option>
+                            @foreach($customers as $cust)
+                                <option value="{{ $cust->id }}">
+                                    {{ $cust->customer_name }} ({{ $cust->shop_name }})
+                                </option>
+                            @endforeach
+                        </select>
                     </div>
 
-                    <div class="modal-body">
-                        <div class="mb-3">
-                            <label class="form-label">Customer</label>
-                            <select name="customer_id" class="form-select" required>
-                                <option value="" disabled>Select Customer</option>
-                                @foreach($customers as $cust)
-                                    <option value="{{ $cust->id }}" {{ ($recovery->ledger->customer_id ?? 0) == $cust->id ? 'selected' : '' }}>
-                                        {{ $cust->customer_name }} ({{ $cust->shop_name }})
-                                    </option>
-                                @endforeach
-                            </select>
-                        </div>
-
-                        <div class="mb-3">
-                            <label class="form-label">Salesman</label>
-                            <select name="salesman" class="form-select" required>
-                                <option value="" disabled>Select Salesman</option>
-                                @foreach($Salesmans as $saleman)
-                                    <option value="{{ $saleman->name }}" {{ $recovery->salesman == $saleman->name ? 'selected' : '' }}>
-                                        {{ $saleman->name }}
-                                    </option>
-                                @endforeach
-                            </select>
-                        </div>
-
-                        <div class="mb-3">
-                            <label class="form-label">Current Amount Paid</label>
-                            <input type="number" name="base_amount" class="form-control" value="{{ $recovery->amount_paid }}" step="any" required>
-                        </div>
-
-                        <div class="mb-3">
-                            <label class="form-label">Adjustment Type</label>
-                            <select name="adjust_type" class="form-select" required>
-                                <option value="">Select Type</option>
-                                <option value="plus">Plus (+)</option>
-                                <option value="minus">Minus (-)</option>
-                            </select>
-                        </div>
-
-                        <div class="mb-3">
-                            <label class="form-label">Adjustment Amount</label>
-                            <input type="number" name="adjust_amount" class="form-control" min="0" step="any" required>
-                        </div>
-
-                        <div class="mb-3">
-                            <label class="form-label">Date</label>
-                            <input type="date" name="date" class="form-control" value="{{ $recovery->date }}" required>
-                        </div>
-
-                        <div class="mb-3">
-                            <label class="form-label">Remarks</label>
-                            <textarea name="remarks" class="form-control">{{ $recovery->remarks }}</textarea>
-                        </div>
-
-                        <div class="alert alert-danger d-none" id="editRecoveryError{{ $recovery->id }}"></div>
+                    <div class="mb-3">
+                        <label class="form-label">Salesman</label>
+                        <select name="salesman" id="edit_salesman" class="form-select" required>
+                            <option value="" disabled>Select Salesman</option>
+                            @foreach($Salesmans as $saleman)
+                                <option value="{{ $saleman->name }}">
+                                    {{ $saleman->name }}
+                                </option>
+                            @endforeach
+                        </select>
                     </div>
 
-                    <div class="modal-footer">
-                        <button type="submit" class="btn btn-primary">Update Recovery</button>
-                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <div class="mb-3">
+                        <label class="form-label">Current Amount Paid</label>
+                        <input type="number" name="base_amount" id="edit_base_amount" class="form-control" step="any" required>
                     </div>
-                </form>
-            </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Adjustment Type</label>
+                        <select name="adjust_type" id="edit_adjust_type" class="form-select" required>
+                            <option value="">Select Type</option>
+                            <option value="plus">Plus (+)</option>
+                            <option value="minus">Minus (-)</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Adjustment Amount</label>
+                        <input type="number" name="adjust_amount" id="edit_adjust_amount" class="form-control" min="0" step="any" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Date</label>
+                        <input type="date" name="date" id="edit_date" class="form-control" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Remarks</label>
+                        <textarea name="remarks" id="edit_remarks" class="form-control"></textarea>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-primary">Update Recovery</button>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                </div>
+            </form>
         </div>
     </div>
-@endforeach
+</div>
+
+<script>
+    document.addEventListener('click', function (e) {
+        const btn = e.target.closest('.btn-edit-recovery');
+        if (!btn) return;
+
+        document.getElementById('editRecoveryForm').action = btn.dataset.url || '';
+        document.getElementById('edit_customer_id').value = btn.dataset.customerId || '';
+        document.getElementById('edit_salesman').value = btn.dataset.salesman || '';
+        document.getElementById('edit_base_amount').value = btn.dataset.amount || '';
+        document.getElementById('edit_adjust_type').value = '';
+        document.getElementById('edit_adjust_amount').value = '';
+        document.getElementById('edit_date').value = btn.dataset.date || '';
+        document.getElementById('edit_remarks').value = btn.dataset.remarks || '';
+    });
+</script>
 
 @include('admin_panel.include.footer_include')
