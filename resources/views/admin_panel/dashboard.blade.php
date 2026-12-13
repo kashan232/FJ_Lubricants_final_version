@@ -180,8 +180,19 @@
             <div class="row">
                 <div class="col-lg-8 col-sm-12 d-flex">
                     <div class="card fj-card flex-fill">
-                        <div class="card-header d-flex justify-content-between align-items-center">
-                            <h5 class="card-title mb-0 fw-bold">Monthly Sales &amp; Purchases ({{ $year }})</h5>
+                        <div class="card-header d-flex justify-content-between align-items-center flex-wrap gap-2">
+                            <div>
+                                <h5 class="card-title mb-0 fw-bold">Sales &amp; Purchases Statistics ({{ $year }})</h5>
+                                <small class="text-muted">Monthly comparison of Local Sales vs Purchases</small>
+                            </div>
+                            <div class="d-flex gap-2 flex-wrap">
+                                <span class="badge bg-success-subtle text-success px-3 py-2">
+                                    Sales: Rs. {{ number_format(array_sum($monthlySales), 0) }}
+                                </span>
+                                <span class="badge bg-primary-subtle text-primary px-3 py-2">
+                                    Purchases: Rs. {{ number_format(array_sum($monthlyPurchases), 0) }}
+                                </span>
+                            </div>
                         </div>
                         <div class="card-body">
                             <div id="dashboard_sales_chart"></div>
@@ -327,17 +338,32 @@
         if (salesEl) {
             new ApexCharts(salesEl, {
                 series: [
-                    { name: 'Sales', data: @json($monthlySales) },
-                    { name: 'Purchase', data: @json($monthlyPurchases) }
+                    { name: 'Local Sales', data: @json($monthlySales) },
+                    { name: 'Purchases', data: @json($monthlyPurchases) }
                 ],
-                chart: { type: 'area', height: 320, toolbar: { show: false } },
-                colors: ['#11998e', '#667eea'],
-                dataLabels: { enabled: false },
-                stroke: { curve: 'smooth', width: 2.5 },
-                fill: {
-                    type: 'gradient',
-                    gradient: { shadeIntensity: 1, opacityFrom: 0.35, opacityTo: 0.05 }
+                chart: {
+                    type: 'bar',
+                    height: 340,
+                    toolbar: { show: false }
                 },
+                colors: ['#11998e', '#667eea'],
+                plotOptions: {
+                    bar: {
+                        horizontal: false,
+                        columnWidth: '52%',
+                        borderRadius: 5,
+                        borderRadiusApplication: 'end'
+                    }
+                },
+                dataLabels: { enabled: false },
+                stroke: { show: true, width: 2, colors: ['transparent'] },
+                legend: {
+                    position: 'top',
+                    horizontalAlign: 'right',
+                    fontSize: '13px',
+                    markers: { radius: 12 }
+                },
+                grid: { borderColor: '#f1f3f5', strokeDashArray: 4 },
                 xaxis: { categories: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'] },
                 yaxis: {
                     labels: {
@@ -345,10 +371,13 @@
                     }
                 },
                 tooltip: {
+                    shared: true,
+                    intersect: false,
                     y: {
                         formatter: function (val) { return 'Rs. ' + Number(val).toLocaleString(); }
                     }
-                }
+                },
+                fill: { opacity: 1 }
             }).render();
         }
 
